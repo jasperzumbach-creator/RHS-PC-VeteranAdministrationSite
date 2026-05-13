@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fixing the VA — Veterans Administration Reform</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #142240;
+    --steel: #1e3a5f;
+    --gold: #c9973a;
+    --gold-light: #e8b84b;
+    --red: #b22222;
+    --white: #f5f0e8;
+    --gray: #8a9ab5;
+    --light-bg: #f0ebe0;
+    --text: #1a1a2e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10,22,40,0.97);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3rem;
+    height: 62px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .nav-brand {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex;
+    gap: 0;
+    list-style: none;
+  }
+  .nav-links a {
+    display: block;
+    padding: 0 1.1rem;
+    height: 62px;
+    line-height: 62px;
+    color: #b8c8e0;
+    text-decoration: none;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s, background 0.2s;
+  }
+  .nav-links a:hover {
+    color: var(--gold);
+    background: rgba(201,151,58,0.08);
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 2rem 4rem;
+  }
+  .hero-flag-stripe {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--red) 33%, var(--white) 33%, var(--white) 66%, var(--navy-mid) 66%);
+    opacity: 0.6;
+  }
+  .hero-stars-bg {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(201,151,58,0.12) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.6;
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,151,58,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(201,151,58,0.12);
+    border: 1px solid rgba(201,151,58,0.3);
+    padding: 0.35rem 1.1rem;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    max-width: 820px;
+    animation: fadeUp 0.9s 0.15s ease both;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-sub {
+    font-size: 1.15rem;
+    color: #94aac5;
+    max-width: 600px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 1s 0.45s ease both;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.85rem 2.2rem;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 0.85rem 2.2rem;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .hero-stats {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    background: rgba(201,151,58,0.08);
+    border-top: 1px solid rgba(201,151,58,0.2);
+    animation: fadeUp 1s 0.6s ease both;
+  }
+  .hero-stat {
+    padding: 1.3rem 3rem;
+    text-align: center;
+    border-right: 1px solid rgba(201,151,58,0.2);
+  }
+  .hero-stat:last-child { border-right: none; }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+  .hero-stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  /* ── SECTIONS ── */
+  section { scroll-margin-top: 62px; }
+
+  .section-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.7rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+  .section-intro {
+    font-size: 1.05rem;
+    color: #555;
+    max-width: 680px;
+    line-height: 1.75;
+  }
+
+  /* ── THE PROBLEM ── */
+  #problem {
+    background: var(--light-bg);
+    padding: 6rem 3rem;
+  }
+  .problem-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .problem-header {
+    margin-bottom: 3.5rem;
+  }
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: #d0c8b8;
+    border: 1.5px solid #d0c8b8;
+  }
+  .problem-card {
+    background: var(--white);
+    padding: 2.2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .problem-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--gold);
+  }
+  .problem-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  .problem-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 0.8rem;
+  }
+  .problem-card p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.7;
+  }
+  .problem-card .stat-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--gold);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.7rem;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.08em;
+  }
+  .quote-block {
+    margin-top: 3.5rem;
+    background: var(--navy);
+    color: var(--white);
+    padding: 2.5rem 3rem;
+    position: relative;
+    border-left: 5px solid var(--gold);
+  }
+  .quote-block::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    color: rgba(201,151,58,0.2);
+    position: absolute;
+    top: -1rem; left: 1.5rem;
+    line-height: 1;
+  }
+  .quote-block p {
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.75;
+    color: #c8d8e8;
+  }
+  .quote-block cite {
+    display: block;
+    margin-top: 1rem;
+    font-style: normal;
+    font-size: 0.85rem;
+    color: var(--gold);
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── EVIDENCE ── */
+  #evidence {
+    background: var(--navy);
+    padding: 6rem 3rem;
+    color: var(--white);
+  }
+  .evidence-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .evidence-inner .section-title { color: var(--white); }
+  .evidence-inner .section-intro { color: #94aac5; }
+  .evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .evidence-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,151,58,0.2);
+    padding: 1.8rem;
+    transition: border-color 0.25s, background 0.25s;
+  }
+  .evidence-card:hover {
+    border-color: var(--gold);
+    background: rgba(201,151,58,0.06);
+  }
+  .evidence-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .evidence-card p {
+    font-size: 0.9rem;
+    color: #94aac5;
+    line-height: 1.6;
+  }
+
+  /* ── SOLUTIONS ── */
+  #solutions {
+    background: var(--white);
+    padding: 6rem 3rem;
+  }
+  .solutions-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .solutions-tabs {
+    display: flex;
+    gap: 0;
+    margin: 2.5rem 0 0;
+    border-bottom: 2px solid #d0c8b8;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    padding: 0.9rem 1.8rem;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #888;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .tab-btn.active {
+    color: var(--navy);
+    border-bottom-color: var(--gold);
+  }
+  .tab-btn:hover:not(.active) { color: var(--navy); }
+  .tab-panel { display: none; padding: 2.5rem 0; }
+  .tab-panel.active { display: block; }
+  .solution-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .solution-main h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    margin-bottom: 1rem;
+    color: var(--navy);
+  }
+  .solution-main p { font-size: 0.97rem; color: #444; margin-bottom: 1rem; }
+  .pros-cons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .pros, .cons {
+    padding: 1.5rem;
+    border-top: 3px solid;
+  }
+  .pros { border-color: #2d7a3a; background: #f0faf2; }
+  .cons { border-color: var(--red); background: #fdf5f5; }
+  .pros h4, .cons h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .pros h4 { color: #2d7a3a; }
+  .cons h4 { color: var(--red); }
+  .pros ul, .cons ul {
+    list-style: none;
+    font-size: 0.9rem;
+    color: #444;
+    line-height: 1.7;
+  }
+  .pros li::before { content: '✓ '; color: #2d7a3a; font-weight: 700; }
+  .cons li::before { content: '✗ '; color: var(--red); font-weight: 700; }
+  .solution-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--gold);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.9rem;
+    margin-bottom: 1rem;
+  }
+  .solution-badge.recommended {
+    background: var(--gold);
+    color: var(--navy);
+  }
+
+  /* ── CHOSEN SOLUTION ── */
+  #chosen {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--steel) 100%);
+    padding: 6rem 3rem;
+    color: var(--white);
+  }
+  .chosen-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .chosen-inner .section-title { color: var(--white); }
+  .chosen-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+  .chosen-summary p {
+    font-size: 1rem;
+    color: #b0c4d8;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+  .chosen-pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .pillar {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,151,58,0.25);
+    padding: 1.4rem 1.6rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .pillar-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 2.2rem;
+    text-align: center;
+  }
+  .pillar-content h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.88rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+  .pillar-content p {
+    font-size: 0.88rem;
+    color: #94aac5;
+    line-height: 1.55;
+  }
+  .implementation-steps {
+    margin-top: 3.5rem;
+    border-top: 1px solid rgba(201,151,58,0.2);
+    padding-top: 3rem;
+  }
+  .implementation-steps h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--white);
+    margin-bottom: 2rem;
+  }
+  .steps-timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0;
+    position: relative;
+  }
+  .step {
+    padding: 1.5rem;
+    border-top: 2px solid rgba(201,151,58,0.3);
+    position: relative;
+  }
+  .step::before {
+    content: '';
+    position: absolute;
+    top: -7px; left: 0;
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+  .step-phase {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .step h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.95rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .step p {
+    font-size: 0.85rem;
+    color: #7a92b0;
+    line-height: 1.55;
+  }
+
+  /* ── ACTION PLAN ── */
+  #action {
+    background: var(--light-bg);
+    padding: 6rem 3rem;
+  }
+  .action-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .action-card {
+    background: var(--white);
+    padding: 2rem;
+    border: 1.5px solid #d8d0c0;
+    position: relative;
+  }
+  .action-card-num {
+    position: absolute;
+    top: -1.2rem; left: 1.5rem;
+    background: var(--navy);
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    width: 2.4rem; height: 2.4rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .action-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 0.8rem;
+    margin-top: 0.5rem;
+  }
+  .action-card p, .action-card li {
+    font-size: 0.92rem;
+    color: #555;
+    line-height: 1.7;
+  }
+  .action-card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .action-card ul li {
+    padding-left: 1.1rem;
+    position: relative;
+    margin-bottom: 0.3rem;
+  }
+  .action-card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .stakeholders-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .stakeholder-group {
+    padding: 1.2rem 1.4rem;
+    border-top: 3px solid;
+  }
+  .stakeholder-group.supporters { border-color: #2d7a3a; background: #f0faf2; }
+  .stakeholder-group.opponents { border-color: var(--red); background: #fdf5f5; }
+  .stakeholder-group h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .stakeholder-group.supporters h4 { color: #2d7a3a; }
+  .stakeholder-group.opponents h4 { color: var(--red); }
+  .stakeholder-group ul {
+    list-style: none;
+    font-size: 0.88rem;
+    color: #444;
+  }
+  .stakeholder-group li { margin-bottom: 0.2rem; }
+  .stakeholder-group.supporters li::before { content: '● '; color: #2d7a3a; }
+  .stakeholder-group.opponents li::before { content: '● '; color: var(--red); }
+
+  /* ── TAKE ACTION ── */
+  #takeaction {
+    background: var(--navy);
+    padding: 6rem 3rem;
+    color: var(--white);
+    text-align: center;
+  }
+  .takeaction-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .takeaction-inner .section-title { color: var(--white); margin-bottom: 1rem; }
+  .takeaction-inner p {
+    font-size: 1.05rem;
+    color: #94aac5;
+    margin-bottom: 3rem;
+    line-height: 1.75;
+  }
+  .action-ways {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    text-align: left;
+    margin-bottom: 3rem;
+  }
+  .action-way {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,151,58,0.2);
+    padding: 1.6rem;
+  }
+  .action-way-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .action-way h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .action-way p { font-size: 0.88rem; color: #7a92b0; line-height: 1.6; }
+  .cta-big {
+    background: var(--gold);
+    color: var(--navy);
+    display: inline-block;
+    padding: 1.1rem 3rem;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 700;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .cta-big:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060e1a;
+    color: #4a607a;
+    padding: 2.5rem 3rem;
+    text-align: center;
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(201,151,58,0.15);
+  }
+  footer span { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 800px) {
+    nav { padding: 0 1.2rem; }
+    .nav-links a { padding: 0 0.6rem; font-size: 0.68rem; }
+    .hero-stats { flex-wrap: wrap; }
+    .hero-stat { padding: 1rem 1.5rem; border-right: none; border-bottom: 1px solid rgba(201,151,58,0.2); }
+    .solution-layout, .chosen-grid, .action-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .pros-cons, .stakeholders-row, .action-ways { grid-template-columns: 1fr; }
+    #problem, #evidence, #solutions, #chosen, #action, #takeaction { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">★ Fixing the VA</div>
+  <ul class="nav-links">
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#evidence">Evidence</a></li>
+    <li><a href="#solutions">Solutions</a></li>
+    <li><a href="#chosen">Our Plan</a></li>
+    <li><a href="#action">Action Plan</a></li>
+    <li><a href="#takeaction">Take Action</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-flag-stripe"></div>
+  <div class="hero-stars-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-tag">A Policy Advocacy Project</div>
+  <h1 class="hero-title">Our Veterans Deserve <span>Better Care</span></h1>
+  <p class="hero-sub">The Department of Veterans Affairs is in crisis. Despite a record $440 billion budget, millions of veterans can't access timely healthcare, mental health support, or stable housing. It's time to fix it.</p>
+  <div class="hero-ctas">
+    <a href="#problem" class="btn-primary">See the Crisis</a>
+    <a href="#chosen" class="btn-outline">Our Solution</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num">17.6</span>
+      <span class="hero-stat-label">Veteran suicides per day</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">35 days</span>
+      <span class="hero-stat-label">Avg. mental health wait time</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">1M+</span>
+      <span class="hero-stat-label">Veterans without a primary care provider</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">61%</span>
+      <span class="hero-stat-label">At-risk vets with no follow-up</span>
+    </div>
+  </div>
+</section>
+
+<!-- THE PROBLEM -->
+<section id="problem">
+  <div class="problem-inner">
+    <div class="problem-header">
+      <div class="section-label">Section 01 — The Problem</div>
+      <h2 class="section-title">A System Failing Those Who Served</h2>
+      <p class="section-intro">Veterans face a compounding crisis across healthcare access, mental health, housing, and the challenge of rejoining civilian life — all while the VA struggles with staffing shortages and bureaucratic inefficiency.</p>
+    </div>
+
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon">🏥</div>
+        <div class="stat-badge">Crisis #1</div>
+        <h3>Healthcare Access & Staffing</h3>
+        <p>The VA has lost an estimated 1,000 physicians and 3,000 registered nurses over the past year, leaving over one million veterans without their primary care provider. New patients wait an average of 35 days for a mental health appointment — far beyond the 20-day threshold that should trigger community care access.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🧠</div>
+        <div class="stat-badge">Crisis #2</div>
+        <h3>Mental Health & Suicide Prevention</h3>
+        <p>Official reports cite 17.6 veteran suicides per day, though advocacy groups suggest the true number may be closer to 44 when including self-injury mortality. Crisis intervention exists, but proactive, community-based prevention that catches people before they reach a breaking point is still dangerously lacking.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🏠</div>
+        <div class="stat-badge">Crisis #3</div>
+        <h3>Housing Instability</h3>
+        <p>While veteran homelessness has decreased 55% since 2010, rising housing costs in metro areas force veterans to choose between opportunity and affordability. Critically, 61% of veterans flagged as at-risk of homelessness in medical records never receive the follow-up care they need.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🎖️</div>
+        <div class="stat-badge">Crisis #4</div>
+        <h3>The Transition Gap</h3>
+        <p>Nearly 50% of veterans report feeling unprepared for civilian life. The sudden loss of military structure, mission, and community leads to alienation. Many veterans struggle to translate their technical military experience into civilian language for employers, resulting in widespread underemployment.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🗺️</div>
+        <div class="stat-badge">Crisis #5</div>
+        <h3>Rural Care Deserts</h3>
+        <p>Veterans in rural areas face extraordinary travel burdens — sometimes hundreds of miles — to access specialized trauma or PTSD treatment. The combination of distance and limited provider availability effectively cuts off a significant portion of the veteran population from the care they've earned.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">📋</div>
+        <div class="stat-badge">Crisis #6</div>
+        <h3>Bureaucratic Inefficiency</h3>
+        <p>Despite a record $440 billion budget, the VA suffers from financial mismanagement, delayed payments, overpayments, and a lack of transparent documentation. Administrative bloat and inefficient systems divert resources away from the frontline clinical care veterans actually need.</p>
+      </div>
+    </div>
+
+    <blockquote class="quote-block">
+      <p>When soldiers came home from World War II, they spent two weeks on a ship processing what they'd been through with those who truly understood it. Veterans today come home and are thrown into a party. We need to give them their two weeks.</p>
+      <cite>— Perspective from a veteran's family member, on the need for proper reintegration support</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- EVIDENCE -->
+<section id="evidence">
+  <div class="evidence-inner">
+    <div class="section-label">Section 02 — Evidence</div>
+    <h2 class="section-title">The Numbers Don't Lie</h2>
+    <p class="section-intro">The scale of this crisis is documented, measurable, and urgent. Here is the evidence that demands action from lawmakers and the public.</p>
+
+    <div class="evidence-grid">
+      <div class="evidence-card">
+        <span class="evidence-number">$440B</span>
+        <p>Record VA budget — yet veterans still face severe delays in accessing timely healthcare across the country.</p>
+      </div>
+      <div class="evidence-card">
+        <span class="evidence-number">4,000+</span>
+        <p>Physicians and nurses lost in the past year, leaving over one million veterans without a primary care provider.</p>
+      </div>
+      <div class="evidence-card">
+        <span class="evidence-number">35 days</span>
+        <p>Average wait time for a new mental health appointment — 75% longer than the 20-day limit meant to trigger community care.</p>
+      </div>
+      <div class="evidence-card">
+        <span class="evidence-number">17.6/day</span>
+        <p>Veteran suicides per day according to official reports. Advocacy groups believe the real number may be 44.</p>
+      </div>
+      <div class="evidence-card">
+        <span class="evidence-number">61%</span>
+        <p>Of veterans flagged as at-risk for homelessness in VA medical records never received proper follow-up care.</p>
+      </div>
+      <div class="evidence-card">
+        <span class="evidence-number">~50%</span>
+        <p>Of veterans feel unprepared for civilian life, struggling to translate military skills into employment opportunities.</p>
+      </div>
+      <div class="evidence-card">
+        <span class="evidence-number">140K+</span>
+        <p>Previously "off-radar" at-risk veterans identified through the Veterans Interoperability Pledge data-sharing as of March 2026.</p>
+      </div>
+      <div class="evidence-card">
+        <span class="evidence-number">40%</span>
+        <p>Of VA care now occurring in the community through private provider partnerships — showing the system's own reliance on outside help.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section id="solutions">
+  <div class="solutions-inner">
+    <div class="section-label">Section 03 — Alternative Solutions</div>
+    <h2 class="section-title">Three Paths Forward</h2>
+    <p class="section-intro">Our group evaluated three distinct policy approaches to the VA crisis. Each has merit — here's a fair comparison.</p>
+
+    <div class="solutions-tabs">
+      <button class="tab-btn active" onclick="showTab('sol1', this)">Solution 1: Budget Reallocation</button>
+      <button class="tab-btn" onclick="showTab('sol2', this)">Solution 2: Expand Telehealth</button>
+      <button class="tab-btn" onclick="showTab('sol3', this)">Solution 3: Expand Management</button>
+    </div>
+
+    <div id="sol1" class="tab-panel active">
+      <div class="solution-layout">
+        <div class="solution-main">
+          <div class="solution-badge recommended">★ Our Chosen Solution</div>
+          <h3>Reallocate 15% of the VA Budget to a National Veterans Healthcare Workforce Fund</h3>
+          <p>This legislative solution redirects 15% of the $440 billion VA budget — currently going to secondary administrative positions and underperforming centralized programs — into a dedicated National Veterans Healthcare Workforce Fund. The fund would offer competitive salary matching and student loan forgiveness to recruit and retain frontline clinical staff, and would expand a fleet of Mobile Clinic Units to bring care directly to rural veterans.</p>
+          <p><strong>Supporters:</strong> VSOs (IAVA, American Legion), National Nurses United, Rural Health Advocacy groups, House & Senate Veterans Affairs Committees.</p>
+          <p><strong>Opponents:</strong> VA Central Office leadership facing downsizing, private consulting firms, fiscal hawks concerned about sustainability.</p>
+        </div>
+        <div>
+          <div class="pros-cons">
+            <div class="pros">
+              <h4>Advantages</h4>
+              <ul>
+                <li>Cost-neutral — no new taxes</li>
+                <li>Directly targets staffing shortages</li>
+                <li>Mobile units reach rural veterans</li>
+                <li>Politically viable</li>
+                <li>Phased pilot reduces risk</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <h4>Disadvantages</h4>
+              <ul>
+                <li>Risk of "administrative brain drain"</li>
+                <li>Transition costs for new fund</li>
+                <li>Fleet maintenance is expensive</li>
+                <li>Lobbying opposition from contractors</li>
+                <li>Salary growth may outpace savings</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sol2" class="tab-panel">
+      <div class="solution-layout">
+        <div class="solution-main">
+          <div class="solution-badge">Alternative Solution</div>
+          <h3>Expand Telehealth Programs Across the VA</h3>
+          <p>This solution expands VA telehealth services — including mental health, routine checkups, follow-ups, and specialist consultations via audio, video, and messaging — and improves broadband access and staff training to make it more accessible, especially for rural veterans.</p>
+          <p><strong>Supporters:</strong> Rural veterans, telehealth companies, government officials seeking cost-effective solutions, public health researchers, families of veterans.</p>
+          <p><strong>Opponents:</strong> Some older veterans who prefer in-person care, providers who believe in-person exams are superior, policymakers concerned about cybersecurity.</p>
+        </div>
+        <div>
+          <div class="pros-cons">
+            <div class="pros">
+              <h4>Advantages</h4>
+              <ul>
+                <li>Lower cost than new hospitals</li>
+                <li>Reduces rural travel burdens</li>
+                <li>Expands mental health access</li>
+                <li>Existing infrastructure to build on</li>
+                <li>Increases provider efficiency</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <h4>Disadvantages</h4>
+              <ul>
+                <li>Not all vets have internet access</li>
+                <li>Can't replace all in-person care</li>
+                <li>Older vets may struggle with tech</li>
+                <li>Upfront infrastructure costs</li>
+                <li>Data privacy and security risks</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sol3" class="tab-panel">
+      <div class="solution-layout">
+        <div class="solution-main">
+          <div class="solution-badge">Alternative Solution</div>
+          <h3>Expand the VA's Office of Management</h3>
+          <p>This solution addresses root-cause mismanagement by expanding the VA's Office of Management with additional funding, better-trained personnel, and improved inter-agency communication. A stronger OM would identify inefficiencies, oversee proposed policy solutions, and hold the VA accountable from within.</p>
+          <p><strong>Supporters:</strong> VFW and other veteran service groups, veterans and families, those who want better care without sweeping structural change.</p>
+          <p><strong>Opponents:</strong> Fiscal hawks who view the VA budget as already oversized, those who believe other problems (staffing) should be addressed first.</p>
+        </div>
+        <div>
+          <div class="pros-cons">
+            <div class="pros">
+              <h4>Advantages</h4>
+              <ul>
+                <li>Could theoretically solve all problems</li>
+                <li>May generate long-term savings</li>
+                <li>Builds on existing structure</li>
+                <li>Addresses mismanagement root cause</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <h4>Disadvantages</h4>
+              <ul>
+                <li>Requires additional VA funding</li>
+                <li>Success depends on OM competence</li>
+                <li>Doesn't directly fix staffing crisis</li>
+                <li>Indirect — slow to show results</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHOSEN SOLUTION -->
+<section id="chosen">
+  <div class="chosen-inner">
+    <div class="section-label">Section 04 — Our Chosen Solution</div>
+    <h2 class="section-title">The National Veterans Healthcare Workforce Fund</h2>
+
+    <div class="chosen-grid">
+      <div class="chosen-summary">
+        <p>This solution proposes a federal legislative policy that reallocates 15% of the VA's $440 billion budget from non-critical administrative spending into a new National Veterans Healthcare Workforce Fund — directly addressing the root causes of long wait times and limited care access.</p>
+        <p>Congress must pass legislation authorizing the VA to override existing budget allocations and define which administrative funds can be redirected. The VA will audit spending, freeze non-essential administrative hiring, and transfer funds into the new Workforce Fund with rigorous oversight to prevent fraud or waste.</p>
+        <p>This is a cost-neutral, government-driven solution. It doesn't require new taxes — it redirects existing resources from administrative bloat to frontline medical care, the place where veterans actually experience the difference.</p>
+        <p>The policy would be implemented in phases, beginning with pilot programs in targeted regions before scaling nationwide, reducing risk while building a proven track record.</p>
+      </div>
+
+      <div class="chosen-pillars">
+        <div class="pillar">
+          <div class="pillar-num">1</div>
+          <div class="pillar-content">
+            <h4>Competitive Salary Matching</h4>
+            <p>Raise VA salaries to match private sector rates in high-vacancy specialties — nursing, psychiatry, surgical care — to stop the exodus of clinical staff and attract new talent.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">2</div>
+          <div class="pillar-content">
+            <h4>Student Loan Forgiveness</h4>
+            <p>Offer doctors and nurses debt relief in exchange for years of service at the VA, making it a top-tier employer that can compete with private healthcare systems.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">3</div>
+          <div class="pillar-content">
+            <h4>Mobile Clinic Units</h4>
+            <p>Deploy a fleet of mobile care units equipped for primary care, PTSD treatment, and telehealth connectivity directly into rural "care deserts," bringing the provider to the veteran.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">4</div>
+          <div class="pillar-content">
+            <h4>Administrative Audit & Reallocation</h4>
+            <p>Conduct rigorous audits of non-clinical consulting contracts and freeze non-essential administrative hiring to identify and redirect the 15% of funds efficiently.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="implementation-steps">
+      <h3>Implementation Timeline</h3>
+      <div class="steps-timeline">
+        <div class="step">
+          <div class="step-phase">Phase 1 — Months 1–12</div>
+          <h4>Legislative Mandate & Audit</h4>
+          <p>Congress passes authorizing legislation. VA audits all non-clinical consulting contracts and freezes non-essential administrative hiring. Funds are swept into the new Workforce Fund.</p>
+        </div>
+        <div class="step">
+          <div class="step-phase">Phase 2 — Months 6–18</div>
+          <h4>Workforce Fund Deployment</h4>
+          <p>Salary adjustments roll out for high-vacancy specialties. Student loan forgiveness application portal launches. Clinicians begin trading service years for debt relief.</p>
+        </div>
+        <div class="step">
+          <div class="step-phase">Phase 3 — Months 12–36</div>
+          <h4>Mobile Unit Commission</h4>
+          <p>VA partners with manufacturers to build mobile clinics with satellite internet for telehealth and soundproof PTSD counseling rooms. Units deploy based on care-desert maps from VA data.</p>
+        </div>
+        <div class="step">
+          <div class="step-phase">Phase 4 — Months 24+</div>
+          <h4>Evaluation & Scaling</h4>
+          <p>Pilot program results are evaluated for clinical outcomes and cost efficiency. Successful models are scaled nationally. Oversight committees review for waste and fraud prevention.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTION PLAN -->
+<section id="action">
+  <div class="action-inner">
+    <div class="section-label">Section 05 — Action Plan</div>
+    <h2 class="section-title">Making This Policy a Reality</h2>
+    <p class="section-intro">Passing this legislation requires coordinated pressure from the public, advocacy organizations, and key policymakers. Here is our strategy for each front.</p>
+
+    <div class="action-grid">
+      <div class="action-card">
+        <div class="action-card-num">1</div>
+        <h3>Raising Public Awareness</h3>
+        <p>To mobilize the public, we will make the issue visible, relatable, and urgent:</p>
+        <ul>
+          <li>Social media campaigns sharing real veteran stories of long wait times and lack of access</li>
+          <li>Partner with news outlets for national coverage through reports and documentaries</li>
+          <li>Host local town halls and community events in high-veteran-population areas</li>
+          <li>Work with veteran influencers and public figures to amplify the message</li>
+          <li>Frame veteran healthcare as a matter of national responsibility across political lines</li>
+        </ul>
+      </div>
+      <div class="action-card">
+        <div class="action-card-num">2</div>
+        <h3>Persuading the Public</h3>
+        <p>Our message combines facts with emotional resonance:</p>
+        <ul>
+          <li>Lead with data: wait times, staff shortages, suicide rates — paired with personal veteran stories</li>
+          <li>Emphasize cost-neutrality: no new taxes, just smarter use of existing funds</li>
+          <li>Promote through VSO partnerships for broad credibility</li>
+          <li>Run targeted digital campaigns in districts with large veteran populations</li>
+          <li>Create accessible one-pagers and shareable infographics for non-experts</li>
+        </ul>
+      </div>
+      <div class="action-card">
+        <div class="action-card-num">3</div>
+        <h3>Influencing Policymakers</h3>
+        <p>Key targets and approaches for legislative action:</p>
+        <ul>
+          <li>Target the House Appropriations Subcommittee on VA (Chairman John Carter)</li>
+          <li>Engage Senate Veterans Affairs Committee Chairman Jerry Morgan as lead sponsor</li>
+          <li>Build bipartisan support aligned with the "Veterans First" agenda</li>
+          <li>Leverage NJ leaders: Sen. Cory Booker, Rep. Josh Gottheimer, Rep. Tom Kean Jr.</li>
+          <li>Propose a pilot program to lower political risk and build a track record</li>
+        </ul>
+      </div>
+      <div class="action-card">
+        <div class="action-card-num">4</div>
+        <h3>Communicating Public Opinion</h3>
+        <p>How we translate public support into political pressure:</p>
+        <ul>
+          <li>Release polls and surveys from veterans and families as quantifiable evidence of demand</li>
+          <li>Organize testimonies from healthcare workers and veterans at congressional hearings</li>
+          <li>Advocacy groups lobby policymakers with data-driven leave-behind one-pagers</li>
+          <li>Coordinate media coverage to amplify public demands and keep the issue on the legislative calendar</li>
+          <li>Use direct advocacy: personalized letters, phone calls to congressional offices</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stakeholders-row">
+      <div class="stakeholder-group supporters">
+        <h4>Key Supporters to Mobilize</h4>
+        <ul>
+          <li>VSOs: VFW, American Legion, IAVA</li>
+          <li>National Nurses United & clinician unions</li>
+          <li>National Rural Health Association (NRHA)</li>
+          <li>Veterans Rural Health Advisory Committee</li>
+          <li>Rural community leaders in healthcare deserts</li>
+          <li>Veterans and their families</li>
+        </ul>
+      </div>
+      <div class="stakeholder-group opponents">
+        <h4>Opponents to Win Over</h4>
+        <ul>
+          <li>Private healthcare contractors and lobbyists</li>
+          <li>Fiscal hawks opposed to budget shifts</li>
+          <li>VA Central Office leadership facing downsizing</li>
+          <li>Privatization advocates (voucher-based systems)</li>
+          <li>Sen. Richard Blumenthal ("Putting Veterans First Act" opposition)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TAKE ACTION -->
+<section id="takeaction">
+  <div class="takeaction-inner">
+    <div class="section-label">Get Involved</div>
+    <h2 class="section-title">You Can Make a Difference</h2>
+    <p>18 million veterans and their families are counting on citizens like you to demand better. Here are three concrete ways to add your voice to this cause right now.</p>
+
+    <div class="action-ways">
+      <div class="action-way">
+        <div class="action-way-icon">✉️</div>
+        <h4>Contact Congress</h4>
+        <p>Write or call your representative and senators. Urge them to support legislation reallocating VA administrative funds to frontline clinical care. Personalized letters carry more weight than form emails.</p>
+      </div>
+      <div class="action-way">
+        <div class="action-way-icon">📢</div>
+        <h4>Spread the Word</h4>
+        <p>Share veteran stories on social media. Tag your local representatives. Use platforms like Instagram, X, and TikTok to raise awareness and normalize the conversation about veteran mental health.</p>
+      </div>
+      <div class="action-way">
+        <div class="action-way-icon">🤝</div>
+        <h4>Support VSOs</h4>
+        <p>Donate to or volunteer with veteran service organizations like the American Legion, IAVA, or VFW. These groups carry direct political weight and provide on-the-ground support to veterans in need.</p>
+      </div>
+    </div>
+
+    <a href="https://www.va.gov" target="_blank" class="cta-big">Learn More at VA.gov →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Created by <span>Gregory, Francisco, Ayush, Gabriel & Jasper</span> — Veterans Administration Policy Advocacy Project · Bernards High School · 2026</p>
+</footer>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
